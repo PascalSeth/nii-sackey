@@ -5,10 +5,9 @@ import { motion } from "framer-motion";
 
 /**
  * Easily replaceable candidate portrait asset.
- * To swap the candidate photo later, replace `/public/images/ephraim-portrait-hd.png`
- * (or pass a custom `src` prop to `<CandidatePortrait />`).
+ * Uses the original high-resolution transparent cutout `/public/images/nii.png`.
  */
-export const CANDIDATE_PORTRAIT_SRC = "/images/ephraim-portrait-hd.png";
+export const CANDIDATE_PORTRAIT_SRC = "/images/nii.png";
 
 interface CandidatePortraitProps {
   src?: string;
@@ -24,7 +23,7 @@ export function CandidatePortrait({
       initial={{ opacity: 0, y: 18, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto flex w-full max-w-[355px] items-end justify-center sm:max-w-[440px] lg:mx-0 lg:max-w-[560px] xl:max-w-[610px]"
+      className="relative mx-auto flex w-full max-w-[265px] items-end justify-center sm:max-w-[350px] lg:mx-0 lg:max-w-[465px] xl:max-w-[525px]"
     >
       {/* Lush green atmospheric studio halo behind portrait */}
       <div
@@ -48,16 +47,16 @@ export function CandidatePortrait({
         }}
       />
 
-      {/* Ultra-sharp lossless chest-up cutout portrait with soft organic bottom fade */}
+      {/* Original lossless transparent portrait with soft organic bottom fade */}
       <div className="portrait-blend-mask relative flex w-full justify-center select-none lg:justify-start">
         <Image
           src={src}
           alt={alt}
-          width={1103}
-          height={848}
+          width={1080}
+          height={1080}
           preload={true}
           unoptimized={true}
-          className="h-auto max-h-[39dvh] w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(1,16,9,0.68)] sm:max-h-[48vh] lg:max-h-[66vh]"
+          className="h-auto max-h-[34dvh] w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(1,16,9,0.68)] sm:max-h-[46dvh] lg:max-h-[72dvh]"
         />
       </div>
     </motion.figure>

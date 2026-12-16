@@ -27,7 +27,7 @@ export function CampaignValues() {
       transition={{ duration: 0.72, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
       className="relative z-30 w-full border-t border-white/12 bg-gradient-to-t from-[#02120a]/55 via-[#02120a]/20 to-transparent"
     >
-      <div className="mx-auto max-w-5xl px-3 py-2.5 sm:px-8 sm:py-3.5 lg:px-10 lg:py-4">
+      <div className="mx-auto max-w-5xl px-3 py-2.5 sm:px-8 sm:py-3 lg:px-10 lg:py-3">
         <ul className="grid grid-cols-3 divide-x divide-white/15">
           {values.map(({ label, icon: Icon }) => (
             <li

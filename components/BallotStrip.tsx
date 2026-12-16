@@ -8,6 +8,7 @@ import { CANDIDATE_PORTRAIT_SRC } from "./CandidatePortrait";
 
 interface BallotStripProps {
   className?: string;
+  onInspectBallot?: () => void;
 }
 
 /**
@@ -15,8 +16,12 @@ interface BallotStripProps {
  * [ Candidate Portrait | NDC Emblem | Animated Thumbprint Demonstration ]
  * Visually demonstrates where to place your thumbprint on the ballot sheet
  * at the polling centre, with an eye-catching pointer arrow for the first 20s.
+ * Clicking opens the full Official Ballot Paper visual preview.
  */
-export function BallotStrip({ className = "" }: BallotStripProps) {
+export function BallotStrip({
+  className = "",
+  onInspectBallot,
+}: BallotStripProps) {
   const [showArrowCue, setShowArrowCue] = useState(true);
 
   useEffect(() => {
@@ -78,24 +83,29 @@ export function BallotStrip({ className = "" }: BallotStripProps) {
         )}
       </AnimatePresence>
 
-      <motion.div
+      <motion.button
+        type="button"
+        onClick={onInspectBallot}
+        aria-label="Inspect full official NDC 2026 ballot paper highlighting slot #8"
         initial={{ opacity: 0, scale: 0.94 }}
         animate={{ opacity: 1, scale: 1 }}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
         transition={{ duration: 0.72, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        className={`relative overflow-hidden rounded-lg border-[2.5px] bg-white shadow-[0_10px_26px_rgba(0,0,0,0.48)] transition-all duration-500 ${
+        className={`relative cursor-pointer overflow-hidden rounded-lg border-[2.5px] bg-white text-left shadow-[0_10px_26px_rgba(0,0,0,0.48)] transition-all duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c518] ${
           showArrowCue
             ? "border-[#0a6b24] ring-2 ring-[#f5c518]/55 shadow-[0_10px_30px_rgba(245,197,24,0.24)]"
-            : "border-[#0a6b24] ring-1 ring-white/25"
+            : "border-[#0a6b24] ring-1 ring-white/25 hover:ring-[#f5c518]/50"
         }`}
       >
-        <div className="grid h-[62px] w-[184px] grid-cols-3 divide-x-[2px] divide-[#0a6b24] sm:h-[76px] sm:w-[234px] lg:h-[84px] lg:w-[258px]">
+        <div className="grid h-[62px] w-[184px] grid-cols-3 divide-x-[2px] divide-[#0a6b24] sm:h-[72px] sm:w-[222px] lg:h-[74px] lg:w-[234px] xl:h-[80px] xl:w-[248px]">
           {/* Cell 1: Crisp Candidate Headshot on White */}
           <div className="relative flex items-end justify-center overflow-hidden bg-white px-0.5 pt-1">
             <Image
               src={CANDIDATE_PORTRAIT_SRC}
               alt="Ephraim Nii Tan Sackey ballot photo"
-              width={1103}
-              height={848}
+              width={1080}
+              height={1080}
               unoptimized={true}
               className="h-full w-full object-cover object-top"
             />
@@ -344,7 +354,7 @@ export function BallotStrip({ className = "" }: BallotStripProps) {
             </span>
           </div>
         </div>
-      </motion.div>
+      </motion.button>
     </div>
   );
 }
