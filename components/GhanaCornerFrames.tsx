@@ -19,13 +19,13 @@ export function GhanaCornerFrames() {
         initial={{ opacity: 0, x: -20, y: -20 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-0 top-7 sm:top-8"
+        className="absolute left-0 top-6 sm:top-8"
       >
         <svg
           viewBox="0 0 420 250"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="animate-flag-tl h-[78px] w-[140px] drop-shadow-[0_10px_24px_rgba(0,0,0,0.52)] sm:h-[165px] sm:w-[290px] lg:h-[220px] lg:w-[390px]"
+          className="animate-flag-tl h-[62px] w-[112px] drop-shadow-[0_10px_24px_rgba(0,0,0,0.52)] sm:h-[165px] sm:w-[290px] lg:h-[220px] lg:w-[390px]"
           preserveAspectRatio="none"
         >
           <defs>

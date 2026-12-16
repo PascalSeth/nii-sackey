@@ -23,7 +23,7 @@ export function CandidatePortrait({
       initial={{ opacity: 0, y: 18, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto flex w-full max-w-[265px] items-end justify-center sm:max-w-[350px] lg:mx-0 lg:max-w-[465px] xl:max-w-[525px]"
+      className="relative mx-auto flex w-full max-w-[260px] items-end justify-center sm:max-w-[350px] lg:mx-0 lg:max-w-[465px] xl:max-w-[525px]"
     >
       {/* Lush green atmospheric studio halo behind portrait */}
       <div
@@ -56,7 +56,7 @@ export function CandidatePortrait({
           height={1080}
           preload={true}
           unoptimized={true}
-          className="h-auto max-h-[34dvh] w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(1,16,9,0.68)] sm:max-h-[46dvh] lg:max-h-[72dvh]"
+          className="h-auto max-h-[32dvh] w-full object-contain object-bottom drop-shadow-[0_18px_36px_rgba(1,16,9,0.68)] sm:max-h-[46dvh] lg:max-h-[72dvh]"
         />
       </div>
     </motion.figure>

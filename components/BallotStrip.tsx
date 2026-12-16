@@ -46,7 +46,7 @@ export function BallotStrip({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.85 }}
             transition={{ duration: 0.45, delay: 0.85, ease: [0.22, 1, 0.36, 1] }}
-            className="pointer-events-none absolute -top-7 right-0.5 z-30 flex flex-col items-center sm:-top-9 sm:right-1"
+            className="pointer-events-none absolute -top-6 right-0.5 z-30 flex flex-col items-center sm:-top-9 sm:right-1"
           >
             <motion.div
               animate={{ y: [0, 4.5, 0] }}
@@ -98,7 +98,7 @@ export function BallotStrip({
             : "border-[#0a6b24] ring-1 ring-white/25 hover:ring-[#f5c518]/50"
         }`}
       >
-        <div className="grid h-[62px] w-[184px] grid-cols-3 divide-x-[2px] divide-[#0a6b24] sm:h-[72px] sm:w-[222px] lg:h-[74px] lg:w-[234px] xl:h-[80px] xl:w-[248px]">
+        <div className="grid h-[54px] w-[170px] grid-cols-3 divide-x-[2px] divide-[#0a6b24] sm:h-[72px] sm:w-[222px] lg:h-[74px] lg:w-[234px] xl:h-[80px] xl:w-[248px]">
           {/* Cell 1: Crisp Candidate Headshot on White */}
           <div className="relative flex items-end justify-center overflow-hidden bg-white px-0.5 pt-1">
             <Image

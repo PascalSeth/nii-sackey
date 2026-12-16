@@ -63,7 +63,7 @@ export function CampaignMarquee() {
   return (
     <aside
       aria-label="Why vote #8 Ephraim Nii Tan Sackey"
-      className="group relative z-30 flex h-7 w-full shrink-0 items-center overflow-hidden border-b border-[#f5c518]/25 bg-[#02150c]/92 backdrop-blur-md sm:h-8"
+      className="group relative z-30 flex h-6 w-full shrink-0 items-center overflow-hidden border-b border-[#f5c518]/25 bg-[#02150c]/92 backdrop-blur-md sm:h-8"
     >
       {/* Anchored crimson broadcast label on left */}
       <div className="relative z-20 flex h-full shrink-0 items-center gap-1.5 bg-gradient-to-r from-[#c8102e] to-[#9c0a20] px-2.5 shadow-[6px_0_16px_rgba(0,0,0,0.5)] sm:px-3.5">
