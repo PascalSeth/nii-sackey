@@ -17,13 +17,13 @@ export function BallotIdentity() {
           transition={{ duration: 0.72, delay: 0.12, ease: revealEase }}
           className="flex flex-col items-center lg:items-start"
         >
-          {/* Commanding crimson VOTE call-to-action label with subtle live pulse */}
-          <span className="inline-flex items-center gap-1.5 border-t border-white/30 bg-gradient-to-r from-[#da1433] via-[#c8102e] to-[#9c0a20] px-2.5 py-0.5 font-display text-[9.5px] font-extrabold uppercase tracking-[0.26em] text-white shadow-[0_6px_18px_rgba(218,20,51,0.52)] sm:px-3.5 sm:py-1 sm:text-[11px] sm:tracking-[0.3em]">
+          {/* Commanding crimson VOTE label with subtle gold pulse */}
+          <span className="inline-flex items-center gap-1.5 border-t border-white/30 bg-gradient-to-r from-[#da1433] via-[#c8102e] to-[#9c0a20] px-2.5 py-0.5 font-display text-[9.5px] font-extrabold uppercase tracking-[0.28em] text-white shadow-[0_6px_18px_rgba(218,20,51,0.52)] sm:px-3.5 sm:py-1 sm:text-[11px] sm:tracking-[0.32em]">
             <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f5c518] opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#f5c518] sm:h-2 sm:w-2" />
             </span>
-            VOTE NOW
+            VOTE
           </span>
 
           {/* Monumental #8 ballot number */}
@@ -72,7 +72,7 @@ export function BallotIdentity() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.72, delay: 0.26, ease: revealEase }}
-        className="mt-2.5 flex items-center justify-center gap-3 sm:mt-5 sm:gap-5 lg:justify-start"
+        className="mt-5 flex items-center justify-center gap-3 sm:mt-8 sm:gap-5 lg:justify-start"
       >
         <h1 className="font-display text-[1.12rem] font-extrabold uppercase leading-[1.02] tracking-[0.03em] text-white sm:text-[1.7rem] lg:text-[1.9rem] xl:text-[2.1rem]">
           <span className="block">EPHRAIM</span>
@@ -152,11 +152,11 @@ export function BallotIdentity() {
           <span className="mt-0.5 block text-white/95">NII TAN SACKEY</span>
         </p>
 
-        {/* Persuasive rallying line connecting the voter's thumbprint to the campaign vision */}
-        <p className="mt-1.5 max-w-[330px] font-sans text-[10.5px] font-medium leading-snug text-emerald-100/88 sm:mt-2.5 sm:max-w-[430px] sm:text-xs lg:text-[13px]">
-          Your thumbprint on{" "}
-          <span className="font-bold text-[#f5c518]">#8</span> secures proven
-          grassroots leadership, unity, and victory together.
+        {/* Persuasive rallying line motivating voters at the polling centres */}
+        <p className="mt-1.5 max-w-[335px] font-sans text-[10.5px] font-medium leading-snug text-emerald-100/90 sm:mt-2.5 sm:max-w-[440px] sm:text-xs lg:text-[13px]">
+          At the polling centre, place your thumbprint on{" "}
+          <span className="font-bold text-[#f5c518]">#8</span> for proven
+          grassroots leadership, unity, and victory.
         </p>
       </motion.div>
     </div>
