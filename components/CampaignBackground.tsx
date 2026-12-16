@@ -7,7 +7,7 @@ export function CampaignBackground() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#032014]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#032014]"
     >
       {/* Rich multi-depth emerald studio gradient */}
       <div
@@ -67,7 +67,7 @@ export function CampaignBackground() {
         }}
       />
 
-      {/* Sweeping architectural emerald silk curves across the full canvas (inspired by reference image) */}
+      {/* Sweeping architectural emerald silk curves across the full canvas */}
       <svg
         viewBox="0 0 1440 900"
         fill="none"
@@ -163,134 +163,6 @@ export function CampaignBackground() {
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
         }}
       />
-
-      {/* Rich Ghana Flag Flowing Corner Ribbon — Top Left (similar to reference image) */}
-      <svg
-        viewBox="0 0 540 310"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute left-0 top-0 h-[165px] w-[275px] drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)] sm:h-[225px] sm:w-[390px] lg:h-[285px] lg:w-[500px]"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="tl-red-silk" x1="0" y1="0" x2="1" y2="0.6">
-            <stop offset="0%" stopColor="#9d091e" />
-            <stop offset="48%" stopColor="#e01734" />
-            <stop offset="100%" stopColor="#8c081b" />
-          </linearGradient>
-          <linearGradient id="tl-gold-silk" x1="0" y1="0" x2="1" y2="0.6">
-            <stop offset="0%" stopColor="#c48f06" />
-            <stop offset="45%" stopColor="#ffe047" />
-            <stop offset="78%" stopColor="#f5c012" />
-            <stop offset="100%" stopColor="#a87904" />
-          </linearGradient>
-          <linearGradient id="tl-green-silk" x1="0" y1="0" x2="1" y2="0.6">
-            <stop offset="0%" stopColor="#044729" />
-            <stop offset="45%" stopColor="#0f8d53" />
-            <stop offset="100%" stopColor="#053821" />
-          </linearGradient>
-          <linearGradient id="tl-under-sweep" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#0c6e40" stopOpacity="0.85" />
-            <stop offset="100%" stopColor="#032114" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        {/* Deep emerald silk shadow under-ribbon */}
-        <path
-          d="M0 175 C135 128 295 66 470 0 H525 C340 92 170 178 0 285 Z"
-          fill="url(#tl-under-sweep)"
-        />
-        {/* Green Ghana band */}
-        <path
-          d="M0 148 C118 104 238 52 348 0 H268 C172 48 84 86 0 116 Z"
-          fill="url(#tl-green-silk)"
-        />
-        {/* Gold Ghana band */}
-        <path
-          d="M0 118 C98 82 192 42 272 0 H192 C118 40 58 68 0 88 Z"
-          fill="url(#tl-gold-silk)"
-        />
-        {/* Red Ghana band */}
-        <path
-          d="M0 90 C78 62 142 32 196 0 H0 Z"
-          fill="url(#tl-red-silk)"
-        />
-        {/* Crisp silk specular edge highlight along the gold ridge */}
-        <path
-          d="M0 89 C78 61 142 31 195 0"
-          stroke="#fff6b8"
-          strokeWidth="1.3"
-          strokeOpacity="0.65"
-        />
-        <path
-          d="M0 117 C98 81 192 41 271 0"
-          stroke="#ffffff"
-          strokeWidth="0.9"
-          strokeOpacity="0.32"
-        />
-      </svg>
-
-      {/* Rich Ghana Flag Flowing Corner Ribbon with Black Star — Bottom Right (similar to reference image) */}
-      <svg
-        viewBox="0 0 540 240"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="absolute bottom-0 right-0 z-10 h-[125px] w-[265px] drop-shadow-[0_-10px_28px_rgba(0,0,0,0.48)] sm:h-[165px] sm:w-[375px] lg:h-[210px] lg:w-[490px]"
-        preserveAspectRatio="none"
-      >
-        <defs>
-          <linearGradient id="br-red-silk" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#850719" />
-            <stop offset="52%" stopColor="#e01734" />
-            <stop offset="100%" stopColor="#a80a21" />
-          </linearGradient>
-          <linearGradient id="br-gold-silk" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#b07f05" />
-            <stop offset="52%" stopColor="#ffe047" />
-            <stop offset="85%" stopColor="#f5c012" />
-            <stop offset="100%" stopColor="#b88405" />
-          </linearGradient>
-          <linearGradient id="br-green-silk" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0%" stopColor="#043f25" />
-            <stop offset="55%" stopColor="#0f8f54" />
-            <stop offset="100%" stopColor="#054e2c" />
-          </linearGradient>
-        </defs>
-
-        {/* Red upper wave */}
-        <path
-          d="M95 240 C230 198 380 132 540 34 V102 C395 170 272 214 176 240 Z"
-          fill="url(#br-red-silk)"
-        />
-        {/* Gold middle wave */}
-        <path
-          d="M174 240 C290 206 415 154 540 96 V164 C432 204 334 228 258 240 Z"
-          fill="url(#br-gold-silk)"
-        />
-        {/* Green lower wave */}
-        <path
-          d="M254 240 C354 218 450 188 540 156 V240 Z"
-          fill="url(#br-green-silk)"
-        />
-        {/* Specular silk sheen along wave seams */}
-        <path
-          d="M175 240 C290 206 415 154 540 96"
-          stroke="#fff6b8"
-          strokeWidth="1.2"
-          strokeOpacity="0.6"
-        />
-        <path
-          d="M95 240 C230 198 380 132 540 34"
-          stroke="#ff758a"
-          strokeWidth="1"
-          strokeOpacity="0.4"
-        />
-        {/* Iconic Ghana Black Star centered in the gold band */}
-        <path
-          d="M446 146 L451.4 161.4 L468 161.8 L454.8 171.6 L459.5 187.4 L446 177.9 L432.5 187.4 L437.2 171.6 L424 161.8 L440.6 161.4 Z"
-          fill="#07160f"
-        />
-      </svg>
 
       {/* Subtle community crowd silhouette along the bottom edge */}
       <div className="absolute inset-x-0 bottom-0 h-[135px] sm:h-[170px] lg:h-[195px]">
