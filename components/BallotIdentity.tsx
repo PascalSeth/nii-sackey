@@ -193,7 +193,7 @@ export function BallotIdentity() {
                   Watch 5:31
                 </span>
                 <span className="block truncate font-display text-[9.5px] font-extrabold text-white sm:text-[11.5px]">
-                  Ballot Video
+                  Video
                 </span>
               </div>
             </motion.button>

@@ -156,7 +156,7 @@ export function BallotVideoModal({
                     Ephraim Nii Tan Sackey
                   </h2>
                   <p className="truncate font-sans text-[10px] text-emerald-200/80 sm:text-[11px]">
-                    Official Ballot Guide &bull; Dec 19, 2026
+                    Campaign Video &bull; Dec 19, 2026
                   </p>
                 </div>
               </div>

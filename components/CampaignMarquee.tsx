@@ -6,6 +6,10 @@ const REASONS = [
     text: "Elected NDC National Executive Committee Member delivering results",
   },
   {
+    highlight: "PARTY SCHOOL RESOURCE PERSON",
+    text: "Resource Person at the Ghana Institute of Social Democracy (GISD)",
+  },
+  {
     highlight: "GRASSROOTS TO NATIONAL",
     text: "Dedicated service across Branch, Constituency, Regional & National levels",
   },
