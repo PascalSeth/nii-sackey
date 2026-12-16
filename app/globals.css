@@ -214,6 +214,25 @@
   will-change: transform, opacity;
 }
 
+/* Seamless infinite campaign broadcast marquee */
+@keyframes campaignMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-campaign-marquee {
+  animation: campaignMarquee 85s linear infinite;
+  will-change: transform;
+}
+
+.group:hover .animate-campaign-marquee {
+  animation-play-state: paused;
+}
+
 .animate-mote {
   animation: goldenMoteFloat var(--mote-duration, 10s) ease-in-out infinite;
   animation-delay: var(--mote-delay, 0s);
@@ -228,7 +247,8 @@
   .animate-emerald-silk,
   .animate-rally-pulse,
   .animate-gold-aura,
-  .animate-mote {
+  .animate-mote,
+  .animate-campaign-marquee {
     animation: none;
   }
 }

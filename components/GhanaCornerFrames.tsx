@@ -14,12 +14,12 @@ export function GhanaCornerFrames() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-20 overflow-hidden"
     >
-      {/* TOP-LEFT CORNER: Flowing Ghana Flag Ribbon with Wind Ripple & Traveling Silk Sheen */}
+      {/* TOP-LEFT CORNER: Flowing Ghana Flag Ribbon tucked cleanly beneath the top marquee */}
       <motion.div
         initial={{ opacity: 0, x: -20, y: -20 }}
         animate={{ opacity: 1, x: 0, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute left-0 top-0"
+        className="absolute left-0 top-7 sm:top-8"
       >
         <svg
           viewBox="0 0 420 250"
