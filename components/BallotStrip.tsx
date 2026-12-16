@@ -1,7 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
+import { Check } from "lucide-react";
 import { CANDIDATE_PORTRAIT_SRC } from "./CandidatePortrait";
 
 interface BallotStripProps {
@@ -9,21 +11,35 @@ interface BallotStripProps {
 }
 
 /**
- * Official-style 3-cell ballot row inspired by the Ghana NDC ballot sheet:
- * [ Candidate Portrait | NDC Emblem | Bold Black Thumbprint ]
+ * Interactive 3-cell official Ghana NDC ballot row:
+ * [ Candidate Portrait | NDC Emblem | Interactive Thumbprint Stamp ]
+ * Gives visitors the tactile impression of stamping their vote for #8.
  */
 export function BallotStrip({ className = "" }: BallotStripProps) {
+  const [stamped, setStamped] = useState(false);
+
   return (
-    <motion.div
+    <motion.button
+      type="button"
+      onClick={() => setStamped((prev) => !prev)}
+      aria-pressed={stamped}
+      aria-label={
+        stamped
+          ? "Thumbprint stamped for ballot number 8, Ephraim Nii Tan Sackey"
+          : "Tap to stamp your thumbprint for ballot number 8, Ephraim Nii Tan Sackey"
+      }
       initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.72, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ scale: 1.02 }}
-      role="img"
-      aria-label="Official NDC ballot row: Ephraim Nii Tan Sackey portrait, NDC logo, and thumbprint mark"
-      className={`overflow-hidden rounded-lg border-[2.5px] border-[#0a6b24] bg-white shadow-[0_10px_26px_rgba(0,0,0,0.48)] ring-1 ring-white/25 ${className}`}
+      whileHover={{ scale: 1.025 }}
+      whileTap={{ scale: 0.97 }}
+      className={`group relative cursor-pointer overflow-hidden rounded-lg border-[2.5px] bg-white text-left shadow-[0_10px_26px_rgba(0,0,0,0.48)] transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#f5c518] ${
+        stamped
+          ? "border-[#f5c518] ring-2 ring-[#f5c518]/55 shadow-[0_10px_30px_rgba(245,197,24,0.32)]"
+          : "border-[#0a6b24] ring-1 ring-white/25 hover:border-[#129939]"
+      } ${className}`}
     >
-      <div className="grid h-[58px] w-[178px] grid-cols-3 divide-x-[2px] divide-[#0a6b24] sm:h-[74px] sm:w-[228px] lg:h-[82px] lg:w-[252px]">
+      <div className="grid h-[62px] w-[184px] grid-cols-3 divide-x-[2px] divide-[#0a6b24] sm:h-[76px] sm:w-[234px] lg:h-[84px] lg:w-[258px]">
         {/* Cell 1: Crisp Candidate Headshot on White */}
         <div className="relative flex items-end justify-center overflow-hidden bg-white px-0.5 pt-1">
           <Image
@@ -140,13 +156,50 @@ export function BallotStrip({ className = "" }: BallotStripProps) {
           </svg>
         </div>
 
-        {/* Cell 3: Bold High-Contrast Black Ballot Thumbprint (matching ref image) */}
-        <div className="flex items-center justify-center bg-white p-1.5 sm:p-2">
-          <svg
+        {/* Cell 3: Interactive Ballot Thumbprint Box (invites voting & stamps on click/tap) */}
+        <div className="relative flex flex-col items-center justify-center overflow-hidden bg-white p-1 sm:p-1.5">
+          {/* Subtle pulsing ballot target ring before stamping */}
+          {!stamped && (
+            <motion.span
+              aria-hidden="true"
+              animate={{ scale: [0.82, 1.24, 0.82], opacity: [0.42, 0, 0.42] }}
+              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute h-10 w-10 rounded-full border-2 border-[#0a6b24]/45 sm:h-12 sm:w-12"
+            />
+          )}
+
+          {/* Ink stamp burst ripple on vote */}
+          <AnimatePresence>
+            {stamped && (
+              <motion.span
+                aria-hidden="true"
+                initial={{ scale: 0.3, opacity: 0.7 }}
+                animate={{ scale: 2.1, opacity: 0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.65, ease: "easeOut" }}
+                className="pointer-events-none absolute h-10 w-10 rounded-full bg-[#0a6b24]/35"
+              />
+            )}
+          </AnimatePresence>
+
+          {/* Bold High-Contrast Black / Inked Thumbprint */}
+          <motion.svg
             viewBox="0 0 88 106"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-            className="h-full w-auto text-[#0d0d0d]"
+            animate={
+              stamped
+                ? { scale: [1, 0.88, 1.06, 1], opacity: 1 }
+                : { scale: [1, 1.04, 1], opacity: [0.88, 1, 0.88] }
+            }
+            transition={
+              stamped
+                ? { duration: 0.42, ease: [0.22, 1, 0.36, 1] }
+                : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+            }
+            className={`relative h-[78%] w-auto transition-colors duration-300 ${
+              stamped ? "text-[#0a4c22]" : "text-[#0d0d0d]"
+            }`}
           >
             <path
               d="M21 24 C27 14 35.5 9.5 45.5 9.5 C55.5 9.5 64 14.5 69.5 24"
@@ -226,9 +279,33 @@ export function BallotStrip({ className = "" }: BallotStripProps) {
               strokeWidth="4"
               strokeLinecap="round"
             />
-          </svg>
+          </motion.svg>
+
+          {/* Micro action label inviting the thumbprint stamp */}
+          <span
+            className={`mt-0.5 font-display text-[6.5px] font-extrabold uppercase tracking-[0.08em] transition-colors sm:text-[7.5px] ${
+              stamped ? "text-[#0a6b24]" : "text-[#c8102e]"
+            }`}
+          >
+            {stamped ? "VOTED #8" : "STAMP HERE"}
+          </span>
+
+          {/* Crisp emerald checkmark badge when stamped */}
+          <AnimatePresence>
+            {stamped && (
+              <motion.span
+                initial={{ scale: 0, rotate: -20 }}
+                animate={{ scale: 1, rotate: 0 }}
+                exit={{ scale: 0 }}
+                transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                className="absolute right-1 top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#0a6b24] text-white shadow-sm sm:h-5 sm:w-5"
+              >
+                <Check className="h-2.5 w-2.5 sm:h-3 sm:w-3" strokeWidth={3} />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </div>
       </div>
-    </motion.div>
+    </motion.button>
   );
 }

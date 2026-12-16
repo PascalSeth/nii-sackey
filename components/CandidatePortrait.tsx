@@ -40,10 +40,10 @@ export function CandidatePortrait({
       {/* Warm golden editorial backlight aura echoing the Kente cloth */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[12%] -z-10 h-[62%] w-[72%] -translate-x-1/2 rounded-full opacity-75"
+        className="animate-gold-aura pointer-events-none absolute left-1/2 top-[12%] -z-10 h-[62%] w-[72%] -translate-x-1/2 rounded-full opacity-75"
         style={{
           background:
-            "radial-gradient(circle, rgba(245, 197, 24, 0.24) 0%, rgba(28, 152, 86, 0.14) 48%, transparent 74%)",
+            "radial-gradient(circle, rgba(245, 197, 24, 0.26) 0%, rgba(28, 152, 86, 0.15) 48%, transparent 74%)",
           filter: "blur(28px)",
         }}
       />

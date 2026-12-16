@@ -49,11 +49,15 @@ export function CampaignValues() {
         </ul>
       </div>
 
-      {/* Discreet Ghana tricolor accent hairline grounding the campaign page */}
-      <div aria-hidden="true" className="grid h-[3px] w-full grid-cols-3">
+      {/* Discreet Ghana tricolor accent hairline grounding the campaign page with subtle sheen */}
+      <div
+        aria-hidden="true"
+        className="relative grid h-[3px] w-full grid-cols-3 overflow-hidden"
+      >
         <div className="bg-[#ce1126]" />
         <div className="bg-[#fcd116]" />
         <div className="bg-[#006b3f]" />
+        <span className="animate-banner-sheen pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-white/65 to-transparent" />
       </div>
     </motion.section>
   );

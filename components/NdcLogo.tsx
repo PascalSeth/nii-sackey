@@ -18,7 +18,7 @@ export function NdcLogo({ className = "" }: NdcLogoProps) {
       <div
         role="img"
         aria-label="National Democratic Congress (NDC) official logo"
-        className="relative flex h-[64px] w-[64px] items-center justify-center rounded-full bg-white p-1 shadow-[0_10px_24px_rgba(0,0,0,0.48)] ring-2 ring-[#f5c518]/60 sm:h-[98px] sm:w-[98px] sm:p-1.5 lg:h-[106px] lg:w-[106px]"
+        className="relative flex h-[64px] w-[64px] items-center justify-center rounded-full bg-white p-1 shadow-[0_10px_24px_rgba(0,0,0,0.48),0_0_22px_rgba(245,197,24,0.22)] ring-2 ring-[#f5c518]/65 transition-transform duration-300 hover:scale-105 sm:h-[98px] sm:w-[98px] sm:p-1.5 lg:h-[106px] lg:w-[106px]"
       >
         <svg
           viewBox="0 0 120 120"

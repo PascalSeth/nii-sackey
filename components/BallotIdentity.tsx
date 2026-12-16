@@ -17,9 +17,13 @@ export function BallotIdentity() {
           transition={{ duration: 0.72, delay: 0.12, ease: revealEase }}
           className="flex flex-col items-center lg:items-start"
         >
-          {/* Small sharp red VOTE label */}
-          <span className="inline-flex items-center border-t border-white/25 bg-gradient-to-r from-[#cf1330] to-[#a10b22] px-2 py-0.5 font-display text-[9px] font-bold uppercase tracking-[0.26em] text-white shadow-[0_6px_16px_rgba(200,16,46,0.42)] sm:px-3 sm:py-1 sm:text-[11px] sm:tracking-[0.28em]">
-            VOTE
+          {/* Commanding crimson VOTE call-to-action label with subtle live pulse */}
+          <span className="inline-flex items-center gap-1.5 border-t border-white/30 bg-gradient-to-r from-[#da1433] via-[#c8102e] to-[#9c0a20] px-2.5 py-0.5 font-display text-[9.5px] font-extrabold uppercase tracking-[0.26em] text-white shadow-[0_6px_18px_rgba(218,20,51,0.52)] sm:px-3.5 sm:py-1 sm:text-[11px] sm:tracking-[0.3em]">
+            <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f5c518] opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#f5c518] sm:h-2 sm:w-2" />
+            </span>
+            VOTE NOW
           </span>
 
           {/* Monumental #8 ballot number */}
@@ -99,7 +103,12 @@ export function BallotIdentity() {
             aria-hidden="true"
             className="absolute inset-y-0 left-0 w-1 bg-[#f5c518] sm:w-1.5"
           />
-          <p className="font-display text-[9.5px] font-bold uppercase tracking-[0.09em] text-white sm:text-xs sm:tracking-[0.16em]">
+          {/* Subtle periodic metallic light sheen sweeping across the crimson banner */}
+          <span
+            aria-hidden="true"
+            className="animate-banner-sheen pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+          />
+          <p className="relative font-display text-[9.5px] font-bold uppercase tracking-[0.09em] text-white sm:text-xs sm:tracking-[0.16em]">
             FOR NATIONAL EXECUTIVE COMMITTEE MEMBER
           </p>
         </div>
@@ -141,6 +150,13 @@ export function BallotIdentity() {
             </svg>
           </span>
           <span className="mt-0.5 block text-white/95">NII TAN SACKEY</span>
+        </p>
+
+        {/* Persuasive rallying line connecting the voter's thumbprint to the campaign vision */}
+        <p className="mt-1.5 max-w-[330px] font-sans text-[10.5px] font-medium leading-snug text-emerald-100/88 sm:mt-2.5 sm:max-w-[430px] sm:text-xs lg:text-[13px]">
+          Your thumbprint on{" "}
+          <span className="font-bold text-[#f5c518]">#8</span> secures proven
+          grassroots leadership, unity, and victory together.
         </p>
       </motion.div>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 
 export function CampaignBackground() {
@@ -19,12 +20,39 @@ export function CampaignBackground() {
 
       {/* Warm golden-emerald atmospheric rally lights rising subtly on left & right horizons */}
       <div
-        className="absolute inset-0"
+        className="animate-rally-pulse absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 36% 28% at 12% 86%, rgba(245, 197, 24, 0.16) 0%, rgba(24, 132, 76, 0.1) 45%, transparent 75%), radial-gradient(ellipse 38% 30% at 88% 84%, rgba(245, 197, 24, 0.18) 0%, rgba(24, 132, 76, 0.1) 45%, transparent 75%)",
+            "radial-gradient(ellipse 36% 28% at 12% 86%, rgba(245, 197, 24, 0.18) 0%, rgba(24, 132, 76, 0.12) 45%, transparent 75%), radial-gradient(ellipse 38% 30% at 88% 84%, rgba(245, 197, 24, 0.2) 0%, rgba(24, 132, 76, 0.12) 45%, transparent 75%)",
         }}
       />
+
+      {/* Subtle floating golden atmospheric light motes for live rally warmth */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {[
+          { left: "14%", top: "74%", size: 4, duration: "9s", delay: "0s" },
+          { left: "26%", top: "62%", size: 3, duration: "11s", delay: "2.2s" },
+          { left: "42%", top: "78%", size: 3.5, duration: "10.5s", delay: "4.1s" },
+          { left: "64%", top: "72%", size: 3, duration: "9.5s", delay: "1.4s" },
+          { left: "78%", top: "64%", size: 4, duration: "12s", delay: "3.5s" },
+          { left: "88%", top: "76%", size: 3.5, duration: "8.8s", delay: "0.7s" },
+        ].map((mote, i) => (
+          <span
+            key={i}
+            className="animate-mote absolute rounded-full bg-[#fcd116]/75 blur-[0.8px]"
+            style={
+              {
+                left: mote.left,
+                top: mote.top,
+                width: `${mote.size}px`,
+                height: `${mote.size}px`,
+                "--mote-duration": mote.duration,
+                "--mote-delay": mote.delay,
+              } as CSSProperties
+            }
+          />
+        ))}
+      </div>
 
       {/* Subtle animated atmospheric radial spotlight behind candidate */}
       <motion.div
@@ -44,7 +72,7 @@ export function CampaignBackground() {
         viewBox="0 0 1440 900"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="absolute inset-0 h-full w-full"
+        className="animate-emerald-silk absolute inset-0 h-full w-full"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>

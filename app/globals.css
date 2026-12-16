@@ -19,10 +19,14 @@
 }
 
 @layer base {
-
-  html,
-  body {
+  html {
     background-color: var(--emerald-abyss);
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: transparent;
     color: #ffffff;
     overflow-x: hidden;
   }
@@ -30,39 +34,201 @@
 
 /* Smooth organic fade for candidate portrait bottom so it blends naturally into the emerald stage */
 .portrait-blend-mask {
-  -webkit-mask-image: linear-gradient(to bottom,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 1) 85%,
-      rgba(0, 0, 0, 0.78) 93%,
-      rgba(0, 0, 0, 0) 100%);
-  mask-image: linear-gradient(to bottom,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(0, 0, 0, 1) 85%,
-      rgba(0, 0, 0, 0.78) 93%,
-      rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 85%,
+    rgba(0, 0, 0, 0.78) 93%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 1) 85%,
+    rgba(0, 0, 0, 0.78) 93%,
+    rgba(0, 0, 0, 0) 100%
+  );
 }
 
 /* Subtle slow breathing atmospheric light drift */
 @keyframes ambientLightDrift {
-
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 0.72;
   }
-
   50% {
-    transform: translate3d(1.5%, -1.5%, 0) scale(1.05);
-    opacity: 0.9;
+    transform: translate3d(1.8%, -1.6%, 0) scale(1.06);
+    opacity: 0.94;
+  }
+}
+
+/* Realistic Ghana flag silk ripple anchored cleanly at the top-left corner */
+@keyframes flagWaveTopLeft {
+  0%,
+  100% {
+    transform: perspective(650px) rotateX(0deg) rotateY(0deg) skewX(0deg) scale(1);
+  }
+  28% {
+    transform: perspective(650px) rotateX(2.4deg) rotateY(-2.8deg) skewX(-1.4deg)
+      scale(1.028, 0.99);
+  }
+  58% {
+    transform: perspective(650px) rotateX(-1.6deg) rotateY(2.2deg) skewX(1.1deg)
+      scale(0.992, 1.025);
+  }
+  82% {
+    transform: perspective(650px) rotateX(1.4deg) rotateY(-1.5deg) skewX(-0.8deg)
+      scale(1.015, 1.005);
+  }
+}
+
+/* Realistic Ghana flag silk ripple anchored cleanly at the bottom-right corner */
+@keyframes flagWaveBottomRight {
+  0%,
+  100% {
+    transform: perspective(650px) rotateX(0deg) rotateY(0deg) skewX(0deg) scale(1);
+  }
+  32% {
+    transform: perspective(650px) rotateX(-2.2deg) rotateY(2.6deg) skewX(1.4deg)
+      scale(1.026, 0.992);
+  }
+  64% {
+    transform: perspective(650px) rotateX(1.8deg) rotateY(-2.1deg) skewX(-1.1deg)
+      scale(0.992, 1.024);
+  }
+  86% {
+    transform: perspective(650px) rotateX(-1.1deg) rotateY(1.2deg) skewX(0.7deg)
+      scale(1.012, 1.004);
+  }
+}
+
+/* Traveling silk specular light glint across flag bands & campaign banner */
+@keyframes silkSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  42% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+/* Subtle emerald silk background wave motion */
+@keyframes emeraldSilkDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.2%, 0.9%, 0) scale(1.022);
+  }
+}
+
+/* Warm golden horizon rally light pulse */
+@keyframes rallyHorizonPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+/* Subtle golden floating atmospheric particles */
+@keyframes goldenMoteFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.6;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(14px, -78px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Subtle golden halo breathing behind candidate & NDC seal */
+@keyframes goldAuraBreathe {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.045);
   }
 }
 
 .animate-ambient-light {
-  animation: ambientLightDrift 14s ease-in-out infinite;
+  animation: ambientLightDrift 13s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-flag-tl {
+  transform-origin: 0% 0%;
+  animation: flagWaveTopLeft 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-flag-br {
+  transform-origin: 100% 100%;
+  animation: flagWaveBottomRight 7.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-banner-sheen {
+  animation: silkSheenSweep 7.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-emerald-silk {
+  animation: emeraldSilkDrift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-rally-pulse {
+  animation: rallyHorizonPulse 9s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gold-aura {
+  animation: goldAuraBreathe 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-mote {
+  animation: goldenMoteFloat var(--mote-duration, 10s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-ambient-light {
+  .animate-ambient-light,
+  .animate-flag-tl,
+  .animate-flag-br,
+  .animate-banner-sheen,
+  .animate-emerald-silk,
+  .animate-rally-pulse,
+  .animate-gold-aura,
+  .animate-mote {
     animation: none;
   }
 }
